@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Control de Equipos - CLE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #12385b;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 420px;
+            margin: 30px auto;
+        }
+
+        .titulo {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .boton {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: white;
+            color: #12385b;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+
+            cursor: pointer;
+        }
+
+        .boton-principal {
+            background: #12385b;
+            color: white;
+        }
+
+        .pie {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    #formPrestamo, #formDevolucion {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+#formPrestamo h2, #formDevolucion h2 {
+    color: #12385b;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#formPrestamo label, #formDevolucion label {
+    display: block;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+#formPrestamo select, #formDevolucion select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+    font-size: 16px;
+}
+ #consultaEquipos {
+    width: 90%;
+    max-width: 420px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+#consultaEquipos h2 {
+    color: #12385b;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#consultaEquipos label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+#buscarEquipo {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+#resultadoConsulta {
+    margin-bottom: 20px;
+    max-height: 450px;
+    overflow-y: auto;
+}  
+ #consultaEquipos {
+    width: 90%;
+    max-width: 420px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+#consultaEquipos h2 {
+    color: #12385b;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#consultaEquipos label {
+    display: block;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+#buscarEquipo {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#resultadoConsulta {
+    margin-bottom: 20px;
+    max-height: 450px;
+    overflow-y: auto;
+}
+#lectorQR {
+    width: 90%;
+    max-width: 420px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+#lectorQR h2 {
+    color: #12385b;
+    text-align: center;
+    margin-bottom: 15px;
+}
+    </style>
+
+</head>
+
+<body>
+    <div style="text-align:center; background:white; padding:10px;">
+    <img src="Imagenes/logos.webp"
+         alt="Logotipos institucionales"
+         style="width:100%; max-width:900px; height:auto;">
+</div>
+<div style="text-align:center; background:white;">
+    <img src="Imagenes/itcj.png"
+         alt="Instituto Tecnológico de Ciudad Juárez"
+         style="width:100%; max-width:900px; height:auto; display:block; margin:auto;">
+</div>
+
+    <header>
+        <h1>CLE</h1>
+        <p>Control de Préstamo de Equipos</p>
+    </header>
+
+    <main class="contenedor">
+
+        <h2 class="titulo">Sistema de Control</h2>
+
+        <button class="boton boton-principal" type="button" onclick="mostrarQR()">
+    📷 Escanear código QR
+</button>
+      
+        <button class="boton" type="button" onclick="mostrarPrestamo()">
+              📤 Registrar préstamo
+        </button>
+
+        <button class="boton" type="button" onclick="mostrarDevolucion()">
+            📥 Registrar devolución
+        </button>
+
+        <button class="boton" type="button" onclick="mostrarConsulta()">
+    🔎 Consultar equipos
+</button>
+
+        <button class="boton" type="button" onclick="mostrarHistorial()">
+            📋 Historial de movimientos
+        </button>
+
+        <div class="pie">
+            Sistema de Trazabilidad y Control de Préstamo de Equipos
+        </div>
+
+    </main>
+
+    <div id="historial" style="display: none;">
+
+    <h2>Historial de movimientos</h2>
+
+    <div id="listaHistorial"></div>
+
+    <button class="boton" type="button" onclick="cerrarHistorial()">
+        Cerrar historial
+    </button>
+
+</div>
+<div id="formDevolucion" style="display: none;">
+
+    <h2>Registrar devolución</h2>
+
+    <label>Equipo prestado</label>
+
+    <div id="equiposDevolucion"></div>
+
+    <button class="boton boton-principal" type="button" onclick="guardarDevolucion()">
+        Registrar devolución
+    </button>
+
+    <button class="boton" type="button" onclick="cerrarDevolucion()">
+        Cancelar
+    </button>
+
+</div>
+    <div id="formPrestamo" style="display: none;">
+
+    <h2>Registrar préstamo</h2>
+
+    <label>Equipo</label>
+    <select id="equipo" multiple>
+        <option value="">Seleccionar equipo</option>
+        <option value="CLE-001">CLE-001</option>
+        <option value="CLE-002">CLE-002</option>
+        <option value="CLE-003">CLE-003</option>
+    </select>
+    <button type="button" class="boton" onclick="agregarEquipo()">
+    + Agregar equipo
+</button>
+
+<div id="equiposSeleccionados"></div>
+
+    <label>Profesor</label>
+    <select id="profesor">
+        <option value="">Seleccionar profesor</option>
+    </select>
+
+    <label>Salón</label>
+    <select id="salon">
+        <option value="">Seleccionar salón</option>
+    </select>
+
+    <button class="boton boton-principal" type="button" onclick="guardarPrestamo()">
+        Guardar préstamo
+    </button>
+
+    <button class="boton" onclick="cerrarPrestamo()">
+        Cancelar
+    </button>
+
+</div>
+<div id="consultaEquipos" style="display: none;">
+
+    <h2>Consultar equipos</h2>
+
+    <label for="buscarEquipo">Buscar equipo</label>
+
+    <input
+        type="text"
+        id="buscarEquipo"
+        placeholder="Ejemplo: CLE-020"
+        oninput="consultarEquipos()"
+    >
+
+    <div id="resultadoConsulta"></div>
+
+    <button
+        class="boton"
+        type="button"
+        onclick="cerrarConsulta()"
+    >
+        Cerrar consulta
+    </button>
+
+</div>
+<div id="lectorQR" style="display: none;">
+
+    <h2>Escanear código QR</h2>
+
+    <p style="text-align:center; margin-bottom:15px;">
+        Coloca el código QR del equipo frente a la cámara.
+    </p>
+
+    <p style="text-align:center; margin-bottom:15px;">
+    Coloca el código QR del equipo frente a la cámara.
+</p>
+
+<div id="reader" style="width:100%; margin-bottom:15px;"></div>
+
+<p id="mensajeQR" style="text-align:center;">
+    Esperando código QR...
+</p>
+
+    <p id="mensajeQR" style="text-align:center;">
+        Esperando código QR...
+    </p>
+
+    <button
+        class="boton"
+        type="button"
+        onclick="cerrarQR()">
+        Cancelar
+    </button>
+
+</div>
+<script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
